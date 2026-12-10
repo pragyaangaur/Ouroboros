@@ -93,6 +93,7 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `SparseMersenneBothArms.lean` | This file proves both original-Below labels on sparse Mersenne parents, with a lower arm of 60 laps and an upper arm of 53 odd inverses. |
 | `TowerJumpLevelThree.lean` | This file proves that the tower jump at crests divisible by `3^3` is equivalent to the Collatz conjecture. A certificate of 38 arithmetic progressions sends every index to a smaller one, using the shortcut edges, the free merge and the level-3 jump `F(8u) → F(16u)`, and each move word is checked by the kernel in pieces of at most 40 moves. |
 | `TowerJumpLevelFour.lean` | This file proves that the tower jump at crests divisible by `3^4` is equivalent to the Collatz conjecture. The certificate has 539 leaves and about 120,000 moves, so it is written in a compressed form with a substitution table. The checker and its soundness proof are in `TowerJumpLevelFourCore.lean`, and the tree is cut into 22 pieces across `TowerJumpLevelFourPart0.lean` to `TowerJumpLevelFourPart4.lean`, each piece checked by the kernel. |
+| `TernaryTowerG0.lean`, `TernaryTowerG1.lean`, `TernaryTowerG2.lean` | These files prove that for g = 0, 1, 2 the comparison `P (3^g w - 1) → P (3^(g+2) w - 1)` for every positive w is equivalent to the Collatz conjecture. This is the forward half of Anton's tower comparison (K). The certificates have 10, 28 and 106 leaves and are each checked by one kernel evaluation. |
 
 ## Other folders
 
