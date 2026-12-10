@@ -96,6 +96,7 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `TernaryTowerG0.lean`, `TernaryTowerG1.lean`, `TernaryTowerG2.lean` | These files prove that for g = 0, 1, 2 the comparison `P (3^g w - 1) → P (3^(g+2) w - 1)` for every positive w is equivalent to the Collatz conjecture. This is the forward half of Anton's tower comparison (K). The certificates have 10, 28 and 106 leaves and are each checked by one kernel evaluation. |
 | `TernaryExactG0.lean`, `TernaryExactG1.lean` | These files prove the same equivalence when the comparison is only assumed for w not divisible by 3, so that 3^g is the exact power of 3. The certificates have 27 and 81 leaves. |
 | `TernaryBackG0.lean` to `TernaryBackG2.lean` | These files prove that the backward half, `P (3^(g+2) w - 1) → P (3^g w - 1)` with `3^g w - 1 > 0`, is also equivalent to the conjecture at g = 0, 1 and 2. The certificates have 6, 20 and 173 leaves. |
+| `TernaryTowerLine.lean` | This file gathers the ternary line into one theorem: every landed form of the comparison (K) is equivalent to the conjecture. |
 
 ## Other folders
 
