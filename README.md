@@ -91,11 +91,14 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `Row4955Row196Overlap.lean` | This file proves the arm identities for the overlap of row 4955 and row 196 at `k = 1675348 + 2^20 t`, and the equivalences `Q(B) ↔ Q(C)`. |
 | `QuarterReturnFloor.lean` | This file proves the price exclusions for the quarter-return cut, with `W = 1769481`. |
 | `SparseMersenneBothArms.lean` | This file proves both original-Below labels on sparse Mersenne parents, with a lower arm of 60 laps and an upper arm of 53 odd inverses. |
+| `TowerJumpLevelThree.lean` | This file proves that the tower jump at crests divisible by `3^3` is equivalent to the Collatz conjecture. A certificate of 38 arithmetic progressions sends every index to a smaller one, using the shortcut edges, the free merge and the level-3 jump `F(8u) → F(16u)`, and each move word is checked by the kernel in pieces of at most 40 moves. |
 
 ## Other folders
 
 * [`drafts`](drafts) holds my working sources. The folder `fam` has the table builders and final files, the folders `cut`, `sparse`, `m303` and `helper` hold the sources behind the single-purpose files, and `fam/unlanded` holds deeper tables that I generated but did not land: depths 22 and 23 for (2;1,4) and depths 19 to 21 for (3;0,3).
 * [`tools/gen.py`](tools/gen.py) splits a census of classes into Lean files of about 16 KB each. It reads two census files, `f26.txt` for (2;1,4) and `f91.txt` for (3;0,3), which were scratch data and are not part of this repository.
+
+The folder `drafts/level` holds the certificate search for the tower jump (`exact.py`), the found trees for levels 3 and 4, and the generators. `gen4.py` writes a compressed form of the certificate, in which a substitution table shortens the move words, and its level-4 output `L4c.lean` checks locally in about four minutes with only the standard axioms. That level-4 file has not landed on Principia yet.
 
 ## How the work was organised
 
