@@ -1,0 +1,33 @@
+
+/-! # Exact counts of fixed-clock whole-class mergers, rows (2;1,4) and (3;0,3)
+
+For `B = b₀ + 144 k` and depth `m`, the number of residues `k₀ < 2^m` with
+`mergesRow b₀ 144 m k₀ (m+4) (m+4)` (so the whole class `k ≡ k₀ mod 2^m` merges after `m + 4`
+steps on both arms). Each count is checked by `decide +kernel`. -/
+
+namespace CollatzConjecture.WholeClassMergerCountsB
+open CollatzConjecture WholeClassMergersRow
+
+theorem count214_11 : ((List.range (2 ^ 11)).filter (fun k => mergesRow 10 144 11 k 15 15)).length = 1 := by
+  decide +kernel
+theorem count214_12 : ((List.range (2 ^ 12)).filter (fun k => mergesRow 10 144 12 k 16 16)).length = 3 := by
+  decide +kernel
+theorem count214_13 : ((List.range (2 ^ 13)).filter (fun k => mergesRow 10 144 13 k 17 17)).length = 9 := by
+  decide +kernel
+theorem count303_10 : ((List.range (2 ^ 10)).filter (fun k => mergesRow 91 144 10 k 14 14)).length = 75 := by
+  decide +kernel
+theorem count303_11 : ((List.range (2 ^ 11)).filter (fun k => mergesRow 91 144 11 k 15 15)).length = 174 := by
+  decide +kernel
+theorem count303_12 : ((List.range (2 ^ 12)).filter (fun k => mergesRow 91 144 12 k 16 16)).length = 391 := by
+  decide +kernel
+
+/-- Every listed residue gives a whole-class comparison. -/
+theorem q_of_mem {P : ℕ → Prop} (hp : ∀ n, P n ↔ P (shortcutStep n)) {b₀ m k₀ : ℕ} (hb : 0 < b₀)
+    (h : k₀ ∈ (List.range (2 ^ m)).filter (fun k => mergesRow b₀ 144 m k (m + 4) (m + 4)))
+    (t : ℕ) :
+    P (b₀ + 144 * (k₀ + 2 ^ m * t)) ↔ P (9 * (b₀ + 144 * (k₀ + 2 ^ m * t)) - 1) :=
+  q_of_mergesRow hp hb (by simpa using (List.mem_filter.mp h).2) t
+
+#print axioms count303_12
+#print axioms q_of_mem
+end CollatzConjecture.WholeClassMergerCountsB

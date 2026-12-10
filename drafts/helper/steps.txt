@@ -1,0 +1,53 @@
+  have h0 : 59049 * v + 213039 = 73728 * M := by omega
+  apply drops_step (by omega)
+  rw [step_odd (x := v) (by omega)]
+  have h1 : 59049 * ((3 * v + 1) / 2) + 290034 = 110592 * M := by omega
+  generalize (3 * v + 1) / 2 = v at h1
+  apply drops_step (by omega)
+  rw [step_even (x := v) (by omega)]
+  have h2 : 59049 * (v / 2) + 145017 = 55296 * M := by omega
+  generalize v / 2 = v at h2
+  apply drops_step (by omega)
+  rw [step_odd (x := v) (by omega)]
+  have h3 : 59049 * ((3 * v + 1) / 2) + 188001 = 82944 * M := by omega
+  generalize (3 * v + 1) / 2 = v at h3
+  apply drops_step (by omega)
+  rw [step_odd (x := v) (by omega)]
+  have h4 : 59049 * ((3 * v + 1) / 2) + 252477 = 124416 * M := by omega
+  generalize (3 * v + 1) / 2 = v at h4
+  apply drops_step (by omega)
+  rw [step_odd (x := v) (by omega)]
+  have h5 : 59049 * ((3 * v + 1) / 2) + 349191 = 186624 * M := by omega
+  generalize (3 * v + 1) / 2 = v at h5
+  apply drops_step (by omega)
+  rw [step_odd (x := v) (by omega)]
+  have h6 : 59049 * ((3 * v + 1) / 2) + 494262 = 279936 * M := by omega
+  generalize (3 * v + 1) / 2 = v at h6
+  apply drops_step (by omega)
+  rw [step_even (x := v) (by omega)]
+  have h7 : 59049 * (v / 2) + 247131 = 139968 * M := by omega
+  generalize v / 2 = v at h7
+  apply drops_step (by omega)
+  rw [step_odd (x := v) (by omega)]
+  have h8 : 59049 * ((3 * v + 1) / 2) + 341172 = 209952 * M := by omega
+  generalize (3 * v + 1) / 2 = v at h8
+  apply drops_step (by omega)
+  rw [step_even (x := v) (by omega)]
+  have h9 : 59049 * (v / 2) + 170586 = 104976 * M := by omega
+  generalize v / 2 = v at h9
+  apply drops_step (by omega)
+  rw [step_even (x := v) (by omega)]
+  have h10 : 59049 * (v / 2) + 85293 = 52488 * M := by omega
+  generalize v / 2 = v at h10
+  apply drops_step (by omega)
+  rw [step_odd (x := v) (by omega)]
+  have h11 : 59049 * ((3 * v + 1) / 2) + 98415 = 78732 * M := by omega
+  generalize (3 * v + 1) / 2 = v at h11
+  apply drops_step (by omega)
+  rw [step_odd (x := v) (by omega)]
+  have h12 : 59049 * ((3 * v + 1) / 2) + 118098 = 118098 * M := by omega
+  generalize (3 * v + 1) / 2 = v at h12
+  apply drops_step (by omega)
+  rw [step_even (x := v) (by omega)]
+  have h13 : 59049 * (v / 2) + 59049 = 59049 * M := by omega
+  generalize v / 2 = v at h13
