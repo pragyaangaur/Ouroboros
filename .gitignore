@@ -1,0 +1,17 @@
+# Private working notes, session prompts and scratch data
+notes/
+private/
+CONTINUE_PROMPT.md
+scratch/
+*.log
+
+# Other people's material and large builds that were only used locally
+onefam_build/
+onefam_dl/
+
+# Lean build output and caches
+.lake/
+build/
+*.olean
+*.ilean
+.DS_Store
