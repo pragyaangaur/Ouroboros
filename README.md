@@ -1,16 +1,79 @@
-# Ouroboros
+# Ouroboros: Lean 4 lemmas on the Collatz conjecture
 
-My contribution to the Collatz Conjecture project on [Principia](https://principia-math.com), kept here as a record of what I proved and when. The name is a loose joke, because the Collatz map keeps feeding its own output back in, although the true ouroboros is a snake that eats its own tail and the map has no such shape.
+This repository contains the Lean 4 files that landed under my account, `pragyaangaur`, in the Collatz Conjecture project on [Principia](https://principia-math.com). Principia is an open platform where many people work on one formal proof effort, and its build server checks every file against Mathlib. The project's shared ledger, route notes and supporting modules are the work of the whole community, and this repository keeps only my own part of it, together with the sources I used to produce it.
 
-Principia is an open platform where many people work together on one formal proof effort. The project is "Collatz Conjecture", and every result is a Lean 4 file checked by the platform's build server against Mathlib. The shared ledger, the research notes, the route structure and all the supporting files are the work of the whole community. This repository holds only the files that landed under my account, `pragyaangaur`, and the sources I used to produce them.
+The name is a loose joke. The Collatz map keeps feeding its own output back into itself, which is close to the picture of a snake eating its tail, although an ouroboros is a closed circle and the Collatz orbits have no such shape.
 
-None of this proves the Collatz conjecture, and nothing here claims to come close. Each file is a small, exact lemma that other people can use when they try to close one of the open routes.
+None of this proves the Collatz conjecture, and nothing here claims to come close. Each file is a small exact lemma or a checked table that other contributors can use when they try to close one of the open routes.
 
-## What I worked on
+## The idea
 
-My work sits on the (2;1,4) route of the one-family reduction, and on the neighbouring (3;0,3) row. The route studies parents of the form `B = 10 + 144 k` (and `B = 91 + 144 k` for the second row). The question is whether the statement `P B` can be tied to `P (9B - 1)` for a shortcut-invariant property `P`, without any induction premise.
+The project works with the shortcut map `shortcutStep n = if Even n then n / 2 else (3 * n + 1) / 2`. A property `P` of natural numbers is called shortcut-invariant when `P n ↔ P (shortcutStep n)` for every `n`. Any statement of the form "the orbit of `n` reaches 1" is shortcut-invariant, so a proof that two numbers satisfy the same invariant property is a proof that they behave alike for Collatz.
 
-I solved this on whole residue classes. Take `k = k₀ + 2^m t`. While the slope in `t` stays even, every parity is forced, so both arms can be followed as affine forms `a + b t`. If the two arms reach the same form, then the two parents run into each other after a fixed number of steps, for every `t`. That gives `P B ↔ P (9B - 1)` on the whole class. A finite table of classes is checked by `decide`, and the larger tables by `decide +kernel`.
+The route I worked on reduces the conjecture to comparing two parents of one family. For `B = 10 + 144 k`, the question is whether `P B` and `P (9B - 1)` are equivalent for every shortcut-invariant `P`. The second row, `B = 91 + 144 k`, has the same shape.
+
+My method settles this on whole residue classes. Take `k = k₀ + 2^m t`. While the slope in `t` stays even, every parity along the orbit is forced, so both arms can be followed as affine forms `a + b t`. If the two arms reach the same form after a fixed number of steps, then `T^[i] B = T^[j] (9B - 1)` for every `t`, and the equivalence follows with no induction premise. A finite table of classes is verified by `decide`, and the large tables by `decide +kernel`.
+
+## Main statements
+
+```lean
+/-- The merger test for the class k ≡ k₀ mod 2^m at clocks (i, j). -/
+def merges (m k₀ i j : ℕ) : Bool
+
+theorem WholeClassMergers.q_of_merges {P : ℕ → Prop}
+    (hp : ∀ n, P n ↔ P (shortcutStep n)) {m k₀ i j : ℕ}
+    (h : merges m k₀ i j = true) (t : ℕ) :
+    P (10 + 144 * (k₀ + 2 ^ m * t)) ↔ P (9 * (10 + 144 * (k₀ + 2 ^ m * t)) - 1)
+
+theorem WholeClassMergersRow.q_of_mergesRow {P : ℕ → Prop}
+    (hp : ∀ n, P n ↔ P (shortcutStep n)) {b₀ s₀ m k₀ i j : ℕ} (hb : 0 < b₀)
+    (h : mergesRow b₀ s₀ m k₀ i j = true) (t : ℕ) :
+    P (b₀ + s₀ * (k₀ + 2 ^ m * t)) ↔ P (9 * (b₀ + s₀ * (k₀ + 2 ^ m * t)) - 1)
+
+theorem TernaryTailThirtyNine.ternary_tail {P : ℕ → Prop} (hc : BoundedFamilyCover)
+    (hp : ∀ n, P n ↔ P (shortcutStep n)) {B a q : ℕ}
+    (hB : B % 144 = 10) (pos : 0 < q) (shape : 32 * B = 3 ^ (a + 2) * q + 5)
+    (budget : 196609 * (4 * (2 ^ a * q) - 1) ≤ B)
+    (hq : ∀ j, 10 + 144 * j < B → Q P (10 + 144 * j)) :
+    P B ↔ P (9 * B - 1)
+
+theorem QuarterReturnFloor.not_affordable_four {B q h : ℕ}
+    (shape : 32 * B = 3 ^ h * q + 5) (hq : 0 < q) (hh : h ≤ 49)
+    (h512 : 512 ∣ 2 ^ h * q) : B ≤ 1769481 * (81 * (2 ^ h * q) / 8 - 8)
+
+theorem SparseMersenneBothArms.sparse_arms {P : ℕ → Prop} {V : ℕ → ℕ}
+    (hp : ∀ n, P n ↔ P (shortcutStep n)) (cap : ∀ c, V c ≤ 1769481 * c)
+    {B L m : ℕ} (floor : B ≤ V B) (below : TriplingAgreementBelowWith V P B)
+    (hL : 199 ≤ L) (hB : 27 * B + 2 = 2 ^ L) (hm : 32 * B - 5 = 3 ^ 53 * m) :
+    P B ↔ P (9 * B - 1)
+```
+
+In words, the five results say the following.
+
+* A merger test that passes for one class gives `P B ↔ P (9B - 1)` on that whole class. The same runner works for any row `b₀ + s₀ k`, and `mergesPair` handles two arbitrary arms.
+* Here `Q P B` is the project's name for the statement that `P B` is tied to `P (9B - 1)` below `B`. For `B ≡ 10 mod 144` with `32 B = 3^(a+2) q + 5` and `a + 2 ≥ 39`, the two parents close by two labels of the one-family rank. The statement was posed by c-delort.
+* For `f = 4` with `h ≤ 49` and for `f = 8` with `h ≤ 51`, the purchase in the quarter-return cut is never affordable at the original parent.
+* For sparse Mersenne parents with `27 B + 2 = 2^L`, `L ≥ 199` and `3^53 ∣ 32 B - 5`, both original-Below labels hold, so `P B ↔ P (9B - 1)`.
+
+## Tables of classes
+
+Every class below is a minimal class `k ≡ k₀ mod 2^m` that was not already covered at a smaller depth. In both rows the two arms meet after `m + 4` steps each, and the files after the first record only `m` and `k₀`.
+
+| Row | Depths | Classes | Files |
+| --- | --- | --- | --- |
+| (2;1,4), `B = 10 + 144 k` | 11 to 16 | 123 | `WholeClassMergers` |
+| (2;1,4) | 17 | 164 | `WholeClassMergers17` |
+| (2;1,4) | 18 | 366 | `WholeClassMergers18` |
+| (2;1,4) | 19 | 790 | `WholeClassMergers19` |
+| (2;1,4) | 20 | 1679 | `WholeClassMergers20` |
+| (2;1,4) | 21 | 3530 | `WholeClassMergers21A`, `21B` |
+| (3;0,3), `B = 91 + 144 k` | 6 to 14 | 320 | `WholeClassMergersRow` |
+| (3;0,3) | 15 | 271 | `WholeClassMergersRow303D15` |
+| (3;0,3) | 16 | 512 | `WholeClassMergersRow303D16` |
+| (3;0,3) | 17 | 954 | `WholeClassMergersRow303D17` |
+| (3;0,3) | 18 | 1795 | `WholeClassMergersRow303D18` |
+
+The shallowest classes are also stated by name in `WholeClassFirstMergers`. For example, `row214_point` shows `P 178426 ↔ P 1605833` for every shortcut-invariant `P`, and `178426 = 10 + 144 · 1239` is the first point of the first (2;1,4) class.
 
 ## Landed files
 
@@ -18,41 +81,47 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 
 | File | What it contains |
 | --- | --- |
-| `WholeClassMergers` | The affine runner `stepF` and `runF`, the soundness theorem `runF_sound`, the predicate `merges`, the bridge `q_of_merges`, and a table of 123 minimal classes up to depth 16 |
-| `WholeClassMergers17` to `20` | One table per depth for the (2;1,4) row. They hold 164, 366, 790 and 1679 minimal classes, with merge clocks 21 to 24 |
-| `WholeClassMergers21A`, `21B` | The 3530 classes at depth 21, split into two files, with clock 25 |
-| `WholeClassMergersRow` | The same runner for a general row `b₀ + s₀ k` with two arbitrary arms, applied to the (3;0,3) row (320 classes up to depth 14) and the reduced (3;3,5) pair |
-| `WholeClassMergersRow303D15` to `D18` | The (3;0,3) row at depths 15 to 18, with 271, 512, 954 and 1795 classes |
-| `WholeClassFirstMergers` | The shallowest classes of both rows, stated by name |
-| `TernaryTailThirtyNine` | A ternary tail at height 39 that closes by two labels in the one-family rank. The statement was posed by c-delort |
-| `CarrierNoRoot` | `carrier_pos` and `carrier_min` without a sign premise on the defect, using at least two copies of a contracting word |
-| `Row4955Row196Overlap` | Arm identities for the overlap of row 4955 and row 196, and `Q(B) ↔ Q(C)` |
-| `QuarterReturnFloor` | Price exclusions for the quarter-return cut, for `f = 4` with `h ≤ 49` and `f = 8` with `h ≤ 51` |
-| `SparseMersenneBothArms` | Both original-Below labels on sparse Mersenne parents with `27 B + 2 = 2^L` and `3^53 ∣ 32 B - 5` |
-
-The files import modules from the Principia project, such as `Collatz.Ledger.MixedResiduesMore`, so they build only inside that project's Lean workspace.
+| `WholeClassMergers.lean` | This file defines the affine runner `stepF` and `runF`, proves `runF_sound`, defines `merges`, proves `q_of_merges` and checks the first table of 123 classes. |
+| `WholeClassMergers17.lean` to `WholeClassMergers21B.lean` | These files hold one table per depth for the (2;1,4) row, with the classes listed in a `def classes`, checked by `classes_ok` and turned into the equivalence by `classes_q`. |
+| `WholeClassMergersRow.lean` | This file generalises the runner to a row `b₀ + s₀ k`, with `mergesRow` and `mergesPair`, and applies it to the (3;0,3) row and to the reduced (3;3,5) pair `35 + 144 k` against `1063 + 4374 k`. |
+| `WholeClassMergersRow303D15.lean` to `D18.lean` | These files hold the (3;0,3) tables for depths 15 to 18. |
+| `WholeClassFirstMergers.lean` | This file states the shallowest classes of both rows as named theorems. |
+| `TernaryTailThirtyNine.lean` | This file proves that a ternary tail of height 39 closes by two labels of the one-family rank. |
+| `CarrierNoRoot.lean` | This file proves `carrier_pos` and `carrier_min` without a sign premise on the defect, for words with at least two copies of a contracting word. |
+| `Row4955Row196Overlap.lean` | This file proves the arm identities for the overlap of row 4955 and row 196 at `k = 1675348 + 2^20 t`, and the equivalences `Q(B) ↔ Q(C)`. |
+| `QuarterReturnFloor.lean` | This file proves the price exclusions for the quarter-return cut, with `W = 1769481`. |
+| `SparseMersenneBothArms.lean` | This file proves both original-Below labels on sparse Mersenne parents, with a lower arm of 60 laps and an upper arm of 53 odd inverses. |
 
 ## Other folders
 
-- [`drafts`](drafts) holds my working sources. `fam` has the table builders and the final files, `cut`, `sparse`, `m303` and `helper` hold the sources behind the single-purpose files, and `fam/unlanded` holds the deeper tables (depths 22 and 23 for (2;1,4), and 19 to 21 for (3;0,3)) that I generated but did not land.
-- [`tools/gen.py`](tools/gen.py) splits a census of classes into Lean files of about 16 KB each. The census files `f26.txt` and `f91.txt` it reads were scratch data and are not part of this repository.
+* [`drafts`](drafts) holds my working sources. The folder `fam` has the table builders and final files, the folders `cut`, `sparse`, `m303` and `helper` hold the sources behind the single-purpose files, and `fam/unlanded` holds deeper tables that I generated but did not land: depths 22 and 23 for (2;1,4) and depths 19 to 21 for (3;0,3).
+* [`tools/gen.py`](tools/gen.py) splits a census of classes into Lean files of about 16 KB each. It reads two census files, `f26.txt` for (2;1,4) and `f91.txt` for (3;0,3), which were scratch data and are not part of this repository.
 
 ## How the work was organised
 
-The plan was to land as many correct theorems as possible, with these rules:
+The aim was to land as many correct theorems as possible under a fixed set of rules.
 
-- Every file is sorry-free and uses standard axioms only.
-- A statement is never weakened to make a proof pass.
-- A file is never landed under a name that someone else already holds.
-- Large products are generalised before calling `omega`, and large tables are checked with `decide +kernel`.
-- The machine ran one local Lean process at a time, with memory checked first, and the server was given at most six queued checks.
+* Every file is free of `sorry` and uses the standard axioms only.
+* A statement is never weakened to make a proof pass.
+* A file is never landed under a name that someone else already holds.
+* Large products are generalised before a call to `omega`, so that `omega` sees one atom and not a huge power.
+* Tables are checked with `decide +kernel`, and the longer ones are split into files of about 16 KB.
+* The local machine ran one Lean process at a time with memory checked first, and the server was given at most six queued checks.
+
+## Building
+
+The files import modules from the Principia project, for example `Collatz.Ledger.MixedResiduesMore`, so they build only inside that project's Lean workspace. Each file is placed at `Collatz/Community/Ledger/<Name>.lean`, and the platform's build server checks it against Mathlib. For a local check, a stub header with `import Mathlib` and the definition of `shortcutStep` is enough for the table files.
+
+```bash
+lake env lean Collatz/Community/Ledger/WholeClassMergers.lean
+```
 
 ## Credits
 
-- The [Principia](https://principia-math.com) team for the platform, the build server and the project structure.
-- Everyone on the Collatz Conjecture project whose ledger lemmas, route notes and statements these files build on. The OneFamilyReduction work, the tripling routes and the `Collatz.Ledger` modules are theirs. c-delort posed the height-39 statement.
-- Mathlib and the Lean 4 community.
+* The [Principia](https://principia-math.com) team, for the platform, the build server and the structure of the project.
+* Everyone who contributes to the Collatz Conjecture project. The one-family reduction, the tripling routes and the `Collatz.Ledger` modules that these files import are their work, and c-delort posed the height-39 statement.
+* Mathlib and the Lean 4 community.
 
 ## Licence
 
-My files are released under the MIT licence, see [`LICENSE`](LICENSE). Material from other contributors stays under their terms and is not copied here.
+My files are released under the MIT licence, see [`LICENSE`](LICENSE). Material from other contributors stays under their own terms and is not copied here.
