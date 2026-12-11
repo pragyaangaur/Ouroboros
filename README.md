@@ -101,6 +101,7 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `ThreeThreshold181817Rank.lean` | This file moves the three tripling thresholds of ThreeSharedEndpointRank to 18, 18 and 17 at the same cap 2^21, re-proves every earlier purchase at the new rank, and states the criterion `residue_agreement_iff_remaining` with the seven raised families (224 height 18, 303 heights 18 to 20, 314 heights 17 to 19) as separate callbacks at full-cap callers. |
 | `ThreeThreshold181817Pay224303.lean` | This file pays row 224 height 18 and row 303 heights 18 to 20 at the 18/18/17 rank, using the link theorems of SevenHeightLinks with every helper priced by residueRank below its actual caller. The criterion left has row 314 heights 17 to 19 and the three lower callbacks. |
 | `ThreeThreshold181817Pay314.lean` | This file pays row 314 heights 17 to 19 in the same way, so all seven raised families are paid at the unchanged cap. Its `residue_agreement_iff_remaining` leaves only the three lower callbacks: row 224 below 2^18, row 303 below 2^18 and row 314 below 2^17 outside companion 61 and seed. |
+| `C2UpperArmFunded.lean` | On the cylinder C_2 (B mod 4096 = 1370, a fixed class mod 3^46, B at least 2^55) the upper value 9B-1 meets a paid start, so on S ∩ C_2 the callback is equivalent to the lower arm alone, `Callback B ↔ Reach B (vB B) (vOne B)`, and `Funded B B` gives the callback. |
 
 ## Other folders
 
