@@ -108,7 +108,6 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `LinkHelperWordsDepth13.lean` | 250 more word certificates at depth 13. All 698 certified classes cover 36.6% of the residues mod 2^13. |
 | `LinkHelperWordsDepth14.lean` | 392 more word certificates at depth 14. All 1090 certified classes cover 39.0% of the residues mod 2^14. |
 | `LinkTwoPowerShift.lean` | One shortcut step on both sides gives G(2u) ⟺ G(3u), so G(2^k u) ⟺ G(3^k u). This is why classes of high 2-adic valuation cannot be closed by helpers below v. |
-| `LinkHelperWordsDepth15.lean` | 679 more word certificates at depth 15. All 1769 certified classes cover 41.1% of the residues mod 2^15. |
 
 ## Other folders
 
