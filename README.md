@@ -99,6 +99,7 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `TernaryTowerLine.lean` | This file gathers the ternary line into one theorem: every landed form of the comparison (K) is equivalent to the conjecture. |
 | `TernaryDyadicK9.lean` | This file proves that the forward half at height 0, restricted to w ≡ 1 (mod 512), is still equivalent to the conjecture. The certificate lifts classes with the 4m+1 merge. |
 | `ThreeThreshold181817Rank.lean` | This file moves the three tripling thresholds of ThreeSharedEndpointRank to 18, 18 and 17 at the same cap 2^21, re-proves every earlier purchase at the new rank, and states the criterion `residue_agreement_iff_remaining` with the seven raised families (224 height 18, 303 heights 18 to 20, 314 heights 17 to 19) as separate callbacks at full-cap callers. |
+| `ThreeThreshold181817Pay224303.lean` | This file pays row 224 height 18 and row 303 heights 18 to 20 at the 18/18/17 rank, using the link theorems of SevenHeightLinks with every helper priced by residueRank below its actual caller. The criterion left has row 314 heights 17 to 19 and the three lower callbacks. |
 
 ## Other folders
 
