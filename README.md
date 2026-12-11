@@ -112,6 +112,7 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `Return214Below.lean` | For k ≡ 1206 mod 124416, the (2;1,4) comparison at B = 10+144k follows from the same comparison at a smaller (2;1,4) parent c with c/B = 3/32, using no other profile. |
 | `PairInvariant.lean` | A computable state (a, b, D) with 3^a T^j(9x-1) = 3^b T^j(x) + D, and the one-helper criterion: a meet word with states equal up to a power of 3 proves P B ↔ P (9B-1). |
 | `Return214Cyl182.lean` | On the whole 2-adic cylinder k ≡ 182 mod 512, the (2;1,4) comparison at B = 10+144k follows from the same comparison at c = 9370+6912t < B (ratio 3/32), using no other profile. |
+| `Return214Cylinders.lean` | Fourteen 2-adic cylinders of k (three mod 512, eleven mod 2048) on which the (2;1,4) comparison at B = 10+144k follows from the same comparison at one smaller parent only. On k ≡ 1239 mod 2048 it holds outright with no gate. |
 
 ## Other folders
 
