@@ -103,6 +103,7 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `ThreeThreshold181817Pay314.lean` | This file pays row 314 heights 17 to 19 in the same way, so all seven raised families are paid at the unchanged cap. Its `residue_agreement_iff_remaining` leaves only the three lower callbacks: row 224 below 2^18, row 303 below 2^18 and row 314 below 2^17 outside companion 61 and seed. |
 | `C2UpperArmFunded.lean` | On the cylinder C_2 (B mod 4096 = 1370, a fixed class mod 3^46, B at least 2^55) the upper value 9B-1 meets a paid start, so on S ∩ C_2 the callback is equivalent to the lower arm alone, `Callback B ↔ Reach B (vB B) (vOne B)`, and `Funded B B` gives the callback. |
 | `C2UpperArmTernary.lean` | The same result with the 2-adic condition and the size bound removed: for every B in the ternary class B ≡ 4420194274843909107949 mod 3^46, the value 9B-1 is funded, and on S the callback is the lower arm alone. The class is 4096 times denser than C_2. |
+| `LinkHelperWords.lean` | Extends the link-rule helper certificates with two backward letters, D (doubling) and R ((2n-1)/3), and certifies 20 more whole classes v = v0 + 2^p t. `link_on_uncovered` reduces the link rule to the values covered by none of the 17 old classes and none of the 20 new ones. |
 
 ## Other folders
 
