@@ -98,6 +98,7 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `TernaryBackG0.lean` to `TernaryBackG2.lean` | These files prove that the backward half, `P (3^(g+2) w - 1) → P (3^g w - 1)` with `3^g w - 1 > 0`, is also equivalent to the conjecture at g = 0, 1 and 2. The certificates have 6, 20 and 173 leaves. |
 | `TernaryTowerLine.lean` | This file gathers the ternary line into one theorem: every landed form of the comparison (K) is equivalent to the conjecture. |
 | `TernaryDyadicK9.lean` | This file proves that the forward half at height 0, restricted to w ≡ 1 (mod 512), is still equivalent to the conjecture. The certificate lifts classes with the 4m+1 merge. |
+| `ThreeThreshold181817Rank.lean` | This file moves the three tripling thresholds of ThreeSharedEndpointRank to 18, 18 and 17 at the same cap 2^21, re-proves every earlier purchase at the new rank, and states the criterion `residue_agreement_iff_remaining` with the seven raised families (224 height 18, 303 heights 18 to 20, 314 heights 17 to 19) as separate callbacks at full-cap callers. |
 
 ## Other folders
 
