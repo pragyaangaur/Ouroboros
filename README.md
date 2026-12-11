@@ -114,6 +114,7 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `Return214Cyl182.lean` | On the whole 2-adic cylinder k ≡ 182 mod 512, the (2;1,4) comparison at B = 10+144k follows from the same comparison at c = 9370+6912t < B (ratio 3/32), using no other profile. |
 | `Return214Cylinders.lean` | Fourteen 2-adic cylinders of k (three mod 512, eleven mod 2048) on which the (2;1,4) comparison at B = 10+144k follows from the same comparison at one smaller parent only. On k ≡ 1239 mod 2048 it holds outright with no gate. |
 | `Return214Free.lean` | On five 2-adic cylinders k ≡ 1076, 2775, 3799, 6871, 7639 mod 8192, the (2;1,4) comparison at B = 10+144k holds outright, with no hypothesis at any other parent. |
+| `Return214Free16k.lean` | On twelve more 2-adic cylinders mod 16384, the (2;1,4) comparison at B = 10+144k holds outright, with no hypothesis at any other parent. |
 
 ## Other folders
 
