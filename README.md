@@ -118,6 +118,7 @@ All files are in [`lean`](lean). Each one is accepted on the Principia ledger wi
 | `AffineWord.lean` | A verified checker for Collatz move words on affine forms a+bt. `run_sound` proves once that a word which runs to completion gives an equivalence for every t, and `q_of_words` turns two meeting words into a (2;1,4) comparison checked by `decide`. |
 | `Return214Free32k.lean` | 33 more gate-free (2;1,4) cylinders mod 32768, each proved in one line with `AffineWord.q_of_words`. With the earlier files this lands all 93 gate-free classes mod 32768 found by the depth-26 search (about 0.28% of k). |
 | `Return214Free128k.lean` | 14 more gate-free (2;1,4) cylinders mod 131072, checked with `AffineWord`. The gate-free share levels off near 0.29% of k. |
+| `AffineGate.lean` | Extends `AffineWord` with gate moves through smaller (2;1,4) parents. `q_of_gwords` gives Q on an affine family from Q at the gate parents, and `gates_below` checks by `decide` that every gate parent is a (2;1,4) parent below the target. |
 
 ## Other folders
 
